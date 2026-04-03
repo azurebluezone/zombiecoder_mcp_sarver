@@ -1,0 +1,37 @@
+[Unit]
+Description=Zombie Project Backend Service
+Documentation=https://github.com/zombie-project/backend
+After=network.target mysql.service redis.service
+Wants=mysql.service redis.service
+
+[Service]
+Type=simple
+User=zombie
+Group=zombie
+WorkingDirectory=home/sahon/zombie/backend
+Environment=PATH=home/sahon/zombie/venv/bin
+EnvironmentFile=home/sahon/zombie/deployment/production.env
+ExecStart=home/sahon/zombie/venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=zombie-backend
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=home/sahon/zombie/ai_runtime
+ReadWritePaths=home/sahon/zombie/logs
+ReadWritePaths=home/sahon/zombie/uploads
+ReadWritePaths=home/sahon/zombie/documents
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=4096
+
+[Install]
+WantedBy=multi-user.target

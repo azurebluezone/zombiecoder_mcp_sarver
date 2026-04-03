@@ -1,0 +1,35 @@
+[Unit]
+Description=Zombie Project Frontend Service
+Documentation=https://github.com/zombie-project/frontend
+After=network.target zombie-backend.service
+Wants=zombie-backend.service
+
+[Service]
+Type=simple
+User=zombie
+Group=zombie
+WorkingDirectory=home/sahon/zombie/frontend
+Environment=NODE_ENV=production
+EnvironmentFile=home/sahon/zombie/deployment/production.env
+ExecStart=/usr/bin/npm start
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=zombie-frontend
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=home/sahon/zombie/frontend/.next
+ReadWritePaths=home/sahon/zombie/frontend/node_modules
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=4096
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,96 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  avatar    String?
+  roles     String   @default("user") // comma-separated: "admin,user,moderator"
+  status    String   @default("active") // active, inactive, suspended
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model LLMModel {
+  id              String   @id @default(cuid())
+  name            String   @unique
+  displayName     String
+  fileSize        String   // e.g., "4.8 GB"
+  configPath      String
+  status          String   @default("unloaded") // loaded, unloaded, loading, error
+  contextSize     Int      @default(4096)
+  maxTokens       Int      @default(2048)
+  temperature     Float    @default(0.7)
+  systemPrompt    String?
+  memoryUsage     String?  // RAM/VRAM usage
+  activeThreads   Int      @default(0)
+  loadedAt        DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  userId       String?
+  userName     String?
+  type         String   @default("chat") // chat, api
+  startTime    DateTime @default(now())
+  lastActivity DateTime @default(now())
+  tokenCount   Int      @default(0)
+  status       String   @default("active") // active, terminated, completed
+  modelId      String?
+  metadata     String?  // JSON string for additional data
+}
+
+model VectorDocument {
+  id            String   @id @default(cuid())
+  sourceId      String
+  fileName      String
+  fileSize      String?
+  indexedAt     DateTime @default(now())
+  lastModified  DateTime @default(now())
+  metadata      String?  // JSON string
+  status        String   @default("indexed") // indexed, processing, error
+}
+
+model SystemLog {
+  id        String   @id @default(cuid())
+  timestamp DateTime @default(now())
+  userId    String?
+  action    String
+  status    String   // success, error, warning
+  details   String?
+}
+
+model ChatHistory {
+  id           String   @id @default(cuid())
+  sessionId    String
+  role         String   // user, assistant, system
+  content      String
+  tokens       Int?
+  latency      Int?     // milliseconds
+  timestamp    DateTime @default(now())
+  modelId      String?
+  vectorUsed   Boolean  @default(false)
+  vectorSource String?  // JSON array of source IDs
+}
+
+model SystemStatus {
+  id             String   @id @default("system_status")
+  activeModelId  String?
+  healthStatus   String   @default("operational") // operational, degraded, error
+  uptime         Int      @default(0)
+  apiLatency     Int      @default(0)
+  totalRequests  Int      @default(0)
+  lastUpdated    DateTime @updatedAt
+}

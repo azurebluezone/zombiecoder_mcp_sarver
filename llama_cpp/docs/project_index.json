@@ -1,0 +1,157 @@
+{
+  "projectName": "ZombieCoder",
+  "version": "1.0.0",
+  "description": "A comprehensive development environment with LSP, DAP, WebSocket services and codebase synchronization",
+  "services": {
+    "mainApplication": {
+      "port": 3000,
+      "type": "Next.js Application",
+      "description": "Main web interface running on localhost:3000"
+    },
+    "codebaseSyncService": {
+      "port": 5051,
+      "type": "Python FastAPI Service",
+      "description": "Handles codebase synchronization and indexing"
+    },
+    "webSocketService": {
+      "port": 3003,
+      "type": "WebSocket Service",
+      "description": "Real-time communication service"
+    },
+    "lspService": {
+      "port": 3004,
+      "type": "Language Server Protocol Service",
+      "description": "Provides language intelligence for various programming languages"
+    },
+    "dapService": {
+      "port": 3005,
+      "type": "Debug Adapter Protocol Service",
+      "description": "Handles debugging capabilities for the development environment"
+    },
+    "agentServer": {
+      "port": 5052,
+      "type": "FastAPI Agent Server",
+      "description": "Handles agent requests with multiple personalities (Virtual Sir, Coding Agent, etc.)"
+    },
+    "ollamaService": {
+      "port": 11434,
+      "type": "Local LLM Service",
+      "description": "Ollama local model serving for AI inference"
+    }
+  },
+  "setupInstructions": {
+    "prerequisites": [
+      "Node.js >= 18.x",
+      "Bun runtime",
+      "Python 3.8+",
+      "Next.js environment"
+    ],
+    "installationSteps": [
+      "Clone the repository",
+      "Run 'bun install' in the root directory",
+      "Install Python dependencies using 'pip install -r requirements.txt'",
+      "Set up environment variables if needed",
+      "Run 'bash start_all_services.sh' to start all services"
+    ]
+  },
+  "proxyConfiguration": {
+    "hybridProxy": {
+      "location": "/mini-services/hybrid-proxy/hybrid_proxy.py",
+      "description": "Handles routing between different services",
+      "configurationFile": "/mini-services/hybrid-proxy/proxy_config.json"
+    },
+    "websocketProxy": {
+      "location": "/examples/websocket/server.ts",
+      "description": "Manages WebSocket connections"
+    }
+  },
+  "languageServerProtocols": {
+    "supportedLanguages": [
+      "JavaScript",
+      "TypeScript",
+      "Python"
+    ],
+    "lspConfigurations": {
+      "javascript": "/lsp-zombiecoder/zed-zombiecoder-extension/config/javascript_lsp.json",
+      "typescript": "/lsp-zombiecoder/zed-zombiecoder-extension/config/typescript_lsp.json",
+      "python": "/lsp-zombiecoder/zed-zombiecoder-extension/config/python_lsp.json"
+    },
+    "dapConfiguration": {
+      "location": "/lsp-zombiecoder/zed-zombiecoder-extension/config/dap_config.json",
+      "description": "Debug Adapter Protocol configuration"
+    }
+  },
+  "projectStructure": {
+    "root": {
+      "frontend": "Next.js application in /src",
+      "components": "UI components in /src/components/ui",
+      "apiRoutes": "API routes in /src/app/api",
+      "documentation": "Docs in /docs directory"
+    },
+    "miniServices": {
+      "dapService": "/mini-services/dap-service",
+      "hybridProxy": "/mini-services/hybrid-proxy",
+      "lspService": "/mini-services/lsp-service",
+      "webSocketService": "/mini-services/websocket-service",
+      "codebaseSyncService": "/mini-services/codebase-sync-service.py"
+    },
+    "skills": {
+      "description": "Various AI-powered skills like ASR, LLM, TTS, VLM, document processing",
+      "location": "/skills/*"
+    }
+  },
+  "startupScripts": {
+    "startAllServices": "/start_all_services.sh",
+    "restartAllServices": "/restart_all_services.sh",
+    "verificationScript": "/verify_system_setup.sh"
+  },
+  "configurationFiles": [
+    "/proxy_config.json",
+    "/identity.json",
+    "/package.json",
+    "/bun.lock",
+    "/tsconfig.json",
+    "/next.config.ts",
+    "/tailwind.config.ts",
+    "/eslint.config.mjs",
+    "/prisma/schema.prisma"
+  ],
+  "importantDirectories": {
+    "docs": "Documentation files",
+    "src": "Source code for the main application",
+    "tests": "Test files",
+    "public": "Public assets",
+    "scripts": "Utility scripts",
+    "upload": "Upload handler files",
+    "skills": "AI skill implementations",
+    "mini-services": "Microservice implementations",
+    "agent": "Agent server and core components",
+    "zombie_agents": "Zombie agent implementations with personalities"
+  },
+  "agentConfiguration": {
+    "personalityTypes": [
+      "Virtual Sir (teaching assistant)",
+      "Coding Agent (development assistant)",
+      "Debugger (code debugging specialist)"
+    ],
+    "availableTools": [
+      "file_reader",
+      "file_writer",
+      "code_analyzer",
+      "web_search",
+      "calculator",
+      "terminal",
+      "git_operations",
+      "package_manager"
+    ],
+    "modelProviders": [
+      "local (Ollama)",
+      "cloud (OpenAI, Anthropic)"
+    ],
+    "configFiles": [
+      "/Agent/config/config.yaml",
+      "/Agent/config/personality.yaml",
+      "/Agent/config/policy.json"
+    ]
+  }
+}

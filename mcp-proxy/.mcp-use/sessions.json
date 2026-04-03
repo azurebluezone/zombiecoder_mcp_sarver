@@ -1,0 +1,44 @@
+{
+  "2bb43c1a-1b1b-4a3a-9d67-c906c583fbc0": {
+    "lastAccessedAt": 1775244797100
+  },
+  "9ca8747e-0d4c-4fbc-9676-0dbdaebda7df": {
+    "lastAccessedAt": 1775244825298,
+    "clientCapabilities": {},
+    "clientInfo": {
+      "name": "Windsurf",
+      "version": "1.0.0"
+    },
+    "protocolVersion": "unknown"
+  },
+  "30bb2ba6-805b-4c23-b37c-844ff1c885ea": {
+    "lastAccessedAt": 1775244825594,
+    "clientCapabilities": {},
+    "clientInfo": {
+      "name": "Windsurf",
+      "version": "1.0.0"
+    },
+    "protocolVersion": "unknown"
+  },
+  "bc6e8475-feb8-43fd-ab94-375e3e5ca4c9": {
+    "lastAccessedAt": 1775244881251
+  },
+  "113f5aa6-ea87-4373-a96f-25003f3a50e2": {
+    "lastAccessedAt": 1775245076461,
+    "clientCapabilities": {},
+    "clientInfo": {
+      "name": "mcphost",
+      "version": "0.1.0"
+    },
+    "protocolVersion": "unknown"
+  },
+  "1abb9bc1-99b2-4040-b016-f1d6be2dda6b": {
+    "lastAccessedAt": 1775245076546,
+    "clientCapabilities": {},
+    "clientInfo": {
+      "name": "mcphost",
+      "version": "0.1.0"
+    },
+    "protocolVersion": "unknown"
+  }
+}
